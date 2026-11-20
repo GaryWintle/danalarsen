@@ -4,7 +4,14 @@ import sitemap from '@astrojs/sitemap'
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://www.danalarsen.com',
+  // Canonical host is the apex domain — it's what Google has indexed for
+  // years (the old WordPress site) and Cloudflare already 301s www → apex.
+  site: 'https://danalarsen.com',
+  // One URL per page, no slash: build about.html (served at /about) rather
+  // than about/index.html (which Netlify 301s /about → /about/). Keeps
+  // canonicals, sitemap entries and internal links identical.
+  trailingSlash: 'never',
+  build: { format: 'file' },
   integrations: [
     sitemap({
       // Form success pages are noindex — keep them out of the sitemap too

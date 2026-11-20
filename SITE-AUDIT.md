@@ -184,8 +184,8 @@ Ordered so we can move through it together. Each phase is a coherent chunk with 
 ### Phase 6 — SEO & meta
 
 - [x] **6.1** *(done 2026-07-20)* JSON-LD rebuilt as frontmatter object + `set:html` (C2 fixed — see findings table). **Note: sameAs URLs mirror the site's own social links (x/facebook/instagram .com/danalarsen) — confirm those are Dana's real handles.**
-- [ ] **6.2** Design & generate real OG image (1200×630), drop in `public/images/` (C3)
-- [x] **6.3** *(done 2026-07-20)* `site: 'https://www.danalarsen.com'` + `@astrojs/sitemap` in astro.config (filter excludes `/contact/thanks`); hand-written `public/sitemap.xml` deleted; robots.txt → `https://www.danalarsen.com/sitemap-index.xml`; `<link rel="sitemap">` in Layout head; apex→www 301s in netlify.toml. Verified: generated sitemap lists exactly `/`, `/contact/`, `/news/`. **After deploy: set `www.danalarsen.com` as the primary domain in Netlify (Domain management), and submit the sitemap in Google Search Console.**
+- [ ] **6.2** Design & generate real OG image (1200×630), drop in `public/images/` (C3). *Interim fix 2026-11-20 (9.5): the 404 is gone — every page now shares a 1200×630 crop of the hero photo, generated at build time. Still worth doing the designed card.*
+- [x] **6.3** *(done 2026-07-20; host changed to apex in 9.1)* `site: 'https://www.danalarsen.com'` + `@astrojs/sitemap` in astro.config (filter excludes `/contact/thanks`); hand-written `public/sitemap.xml` deleted; robots.txt → `https://www.danalarsen.com/sitemap-index.xml`; `<link rel="sitemap">` in Layout head; apex→www 301s in netlify.toml. Verified: generated sitemap lists exactly `/`, `/contact/`, `/news/`. **After deploy: set `www.danalarsen.com` as the primary domain in Netlify (Domain management), and submit the sitemap in Google Search Console.**
 - [x] **6.4** *(done 2026-07-20)* `favicon.ico` (16/32/48 PNG-in-ICO), `apple-touch-icon.png` (180), manifest icons 192/512 (white leaf on brand `#0087a5`, maskable-safe), `site.webmanifest`, viewport `initial-scale=1`, theme-color `#000` → `#0087a5`. Icons generated from `favicon.svg` via sharp
 - [x] **6.5** *(decided 2026-07-20)* **No analytics for launch** — Gary's call, fits the privacy posture. Dead GTM dns-prefetch removed (M1). If revisited post-launch, prefer a cookieless provider (Plausible/GoatCounter/Netlify Analytics) and remember to allow it in the CSP when 7.4 lands
 
@@ -203,6 +203,26 @@ Ordered so we can move through it together. Each phase is a coherent chunk with 
 
 - [x] **8.1** System-preference dark mode (`prefers-color-scheme`) + a small sun/moon toggle in the nav (desktop) and mobile drawer header, both instances kept in sync. Every themed token in `variables.css` carries a `light-dark()` pair; `color-scheme` cascade (system → explicit `html[data-theme]` override) is pure CSS and reacts live to OS changes with no JS. `public/theme-init.js` (external — the CSP is `script-src 'self'`) restores a saved override before first paint, no flash. Full write-up of the mechanism and every hurdle it flushed out (unthemed decorative SVGs, the data-URI select chevron, shadow tint direction, a resurfaced dangling-selector bug that silently broke the About timeline's grid, one real contrast gap in `--accent-warm`) is in commit `af206cd`. **Lighthouse: 100 a11y / 100 best-practices / 100 SEO on every page in both themes.**
 - [x] **8.2** Housekeeping found along the way: an earlier `git add -A` had accidentally committed a stray Lighthouse Chrome profile (2,127 files) into the repo — removed from tracking, `.gitignore` guarded against recurrence (commit `e0235a6`). **Note: this bloat is still in git history (not rewritten — ask before squashing/filter-branching if repo size matters).**
+
+### Phase 9 — SEO review & migration *(started 2026-11-20)*
+
+Discovery: the live danalarsen.com is still the **old WordPress/Elementor site**, indexed on the apex host (~30 URLs incl. hosted columns, "Who is Dana Larsen", books, videos). Cloudflare 301s www → apex. Launching this site is a **migration**, not a fresh launch — every old URL needs a home or its ranking is lost.
+
+- [x] **9.1** Canonical host switched www → **apex** (`https://danalarsen.com`) everywhere: `site` in astro.config is now the single source of truth (Layout reads `Astro.site`; hard-coded `url=` props removed from every page). netlify.toml now 301s www → apex — same direction as Cloudflare, so no redirect loop (the old apex → www rule would have looped against it)
+- [x] **9.2** 301 map for legacy WordPress URLs in netlify.toml (`/who-is-dana-larsen` → `/about`, `/columns/*` + clippings/videos → `/news`, books → `/#projects`, `/new-main/*`, Elementor/attachment/feed junk → `/`). Taken from the old site's sitemap
+- [x] **9.3** Trailing slashes unified: `trailingSlash: 'never'` + `build.format: 'file'`. Canonicals, sitemap and internal links all agree (`/about`, not `/about/`). Before this, canonicals said `/about` while the sitemap said `/about/` and Netlify would 301 between them
+- [x] **9.4** `robots.txt` generated from `site` (`src/pages/robots.txt.ts`), so the sitemap URL can't drift from the host again
+- [x] **9.5** Default `og:image` now real (hero crop, 1200×630 JPEG, ~100 KB); `/about` keeps its own
+- [x] **9.6** `og:type` per page (`profile` on /about only, `website` elsewhere; `profile:*` tags only on profile pages), `<html lang="en-CA">`, no canonical on noindex pages (404, thanks pages), Wikidata `Q5214770` added to Person `sameAs`, footer "About" → `/about`
+- [ ] **9.7** **Before launch:** verify `danalarsen.com` as a Domain property in Google Search Console (DNS TXT in Cloudflare) and note the old site's top pages (Performance → Pages). Rebuild any high-traffic old page rather than only redirecting it. Set apex as primary domain in Netlify
+- [ ] **9.8** **After launch:** submit `https://danalarsen.com/sitemap-index.xml`, URL-inspect `/` and `/about`, watch the Pages report for 404s for ~4 weeks; spot-check a few legacy redirects with `curl -I`
+- [ ] **9.9** Replace lorem ipsum (4.1 / 4.2) — `/about` should carry 800–1,500 real words; it's the page that should rank for "who is Dana Larsen"
+- [ ] **9.10** Entity signals: neither Wikipedia nor Wikidata lists an official website — add Wikidata P856 = `https://danalarsen.com` (or request on the Wikipedia talk page; don't edit the article directly — conflict-of-interest rules). Reconcile Person `founderOf` with the old site's bio (Vancouver Seed Bank, Vancouver Dispensary Society); add YouTube/LinkedIn/author profiles to `sameAs` if they exist
+- [ ] **9.11** Structured data extras: `Book` nodes + a `/books` page, `ItemList` of `Article` (author → Person) on /news, `BreadcrumbList` on inner pages
+- [ ] **9.12** Add "Media" (/news) to the nav + footer (layout change — screenshot verify); descriptive project-card alts; drop `noreferrer` on links to Dana's own project sites
+- [ ] **9.13** `fetchOgImage` fallback returns external image URLs that the CSP (`img-src 'self'`) blocks — download at build time or drop the fallback
+- [ ] **9.14** Off-site: point every bio link (project sites, socials, Georgia Straight author bio) at the apex URL; consider `/speaking` and `/press` (press kit) pages; consider cookieless analytics (Cloudflare Web Analytics) to measure any of this
+- [ ] **9.15** Cleanup: `src/data/newsBlocks.ts` + `columnBlocks.ts` are unused and hold placeholder links — delete
 
 ---
 

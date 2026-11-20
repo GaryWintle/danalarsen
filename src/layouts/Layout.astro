@@ -3,23 +3,54 @@ import '@fontsource-variable/inter'
 import '@styles/reset.css'
 import '@styles/variables.css'
 import '@styles/global.css'
+import { getImage } from 'astro:assets'
+import heroDesktop from '@images/dl-hero-desktop.webp'
+
+interface Props {
+  title?: string
+  description?: string
+  /** Absolute canonical URL override — normally derived from the route */
+  url?: string
+  noindex?: boolean
+  /** Absolute URL of a 1200x630 share image; defaults to the hero crop */
+  ogImage?: string
+  /** 'profile' for pages about Dana himself; 'website' everywhere else */
+  ogType?: 'website' | 'profile'
+  schemaType?: string
+}
 
 const title =
   Astro.props.title ?? 'Dana Larsen — Vancouver drug policy reform activist'
 const desc =
   Astro.props.description ??
   'Vancouver-based drug policy reform activist advocating harm reduction, cannabis law reforms, and evidence-based public health.'
-const siteUrl = 'https://www.danalarsen.com'
-const pageUrl = Astro.props.url ?? siteUrl
+// Single source of truth: `site` in astro.config.mjs
+const siteUrl = String(Astro.site).replace(/\/$/, '')
+// Canonical comes from the route itself, so it always matches the sitemap
+// (trailingSlash: 'never'). Root stays "/"; everything else has no slash.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '')
+const pageUrl = Astro.props.url ?? `${siteUrl}${path || '/'}`
 const robots = Astro.props.noindex ? 'noindex, nofollow' : 'index, follow'
-const ogImage =
-  Astro.props.ogImage ?? `${siteUrl}/images/og-default-1200x630.jpg` // replace
+const ogType = Astro.props.ogType ?? 'website'
+
+// Default social-share card: the hero photo cropped to the 1200x630 OG
+// canvas. Interim until the designed card from CONTENT-PLAYBOOK.md §1
+// exists — then pass it via ogImage or swap this import.
+const defaultOg = await getImage({
+  src: heroDesktop,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpeg',
+})
+const ogImage = Astro.props.ogImage ?? `${siteUrl}${defaultOg.src}`
 
 // Schema.org type for this page's WebPage node — pages pass e.g.
 // 'ProfilePage' (home), 'AboutPage', 'ContactPage', 'CollectionPage' (news)
 const schemaType = Astro.props.schemaType ?? 'WebPage'
 
 const socialProfiles = [
+  'https://www.wikidata.org/wiki/Q5214770',
   'https://en.wikipedia.org/wiki/Dana_Larsen',
   'https://x.com/danalarsen',
   'https://facebook.com/danalarsen',
@@ -110,7 +141,7 @@ const schema = {
 }
 ---
 
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="utf-8" />
     <!-- id lets theme-init.js / ThemeToggle keep this in sync with the
@@ -134,7 +165,7 @@ const schema = {
     <title>{title}</title>
 
     <meta name="description" content={desc} />
-    <link rel="canonical" href={pageUrl} />
+    {!Astro.props.noindex && <link rel="canonical" href={pageUrl} />}
     <meta name="robots" content={robots} />
 
     {
@@ -152,7 +183,7 @@ const schema = {
 
     <!-- Open Graph -->
     <meta property="og:locale" content="en_CA" />
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={pageUrl} />
@@ -164,10 +195,15 @@ const schema = {
       property="og:image:alt"
       content="Dana Larsen | Vancouver drug policy reform activist"
     />
-    <!-- profile-specific OG  -->
-    <meta property="profile:first_name" content="Dana" />
-    <meta property="profile:last_name" content="Larsen" />
-    <meta property="profile:username" content="DanaLarsen" />
+    {
+      ogType === 'profile' && (
+        <>
+          <meta property="profile:first_name" content="Dana" />
+          <meta property="profile:last_name" content="Larsen" />
+          <meta property="profile:username" content="DanaLarsen" />
+        </>
+      )
+    }
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

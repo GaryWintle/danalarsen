@@ -5,20 +5,131 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# Canonical host is www — 301 the apex domain so search engines and
-# shared links converge on one host. (Also set www.danalarsen.com as the
-# primary domain in the Netlify dashboard under Domain management.)
+# Canonical host is the apex domain (matches the old WordPress site's
+# indexed URLs and the existing Cloudflare www → apex rule — both point the
+# same way, so no redirect loop). Also set danalarsen.com as the primary
+# domain in the Netlify dashboard under Domain management.
 [[redirects]]
-  from = "https://danalarsen.com/*"
-  to = "https://www.danalarsen.com/:splat"
+  from = "https://www.danalarsen.com/*"
+  to = "https://danalarsen.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "http://danalarsen.com/*"
-  to = "https://www.danalarsen.com/:splat"
+  from = "http://www.danalarsen.com/*"
+  to = "https://danalarsen.com/:splat"
   status = 301
   force = true
+
+# Legacy WordPress URLs → their closest new home, so the links and ranking
+# the old pages earned carry over instead of hitting the 404 page. Taken
+# from the old site's sitemap (Nov 2026). Netlify matches the trailing-slash
+# and no-slash forms of each path. Most-specific rules first: the first
+# match wins.
+[[redirects]]
+  from = "/who-is-dana-larsen"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/new-main/about-dana"
+  to = "/about"
+  status = 301
+
+[[redirects]]
+  from = "/columns"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/columns/*"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/newspaper-clippings"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/new-main/articles"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/new-main/in-the-news-2"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/videos"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/videos-2"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/new-main/on-video-copy"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/new-main/on-video-copy-2"
+  to = "/news"
+  status = 301
+
+[[redirects]]
+  from = "/danas-books"
+  to = "/#projects"
+  status = 301
+
+[[redirects]]
+  from = "/new-main/books"
+  to = "/#projects"
+  status = 301
+
+[[redirects]]
+  from = "/new-main"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/new-main/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/420-2021"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/dana-larsen/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/elementor-hf/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/wp-content/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/feed"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/feed/*"
+  to = "/"
+  status = 301
 
 # Security headers. Content-Security-Policy ships as a meta tag in
 # Layout.astro instead of here, so the Decap CMS at /admin (external

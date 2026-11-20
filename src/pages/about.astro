@@ -119,9 +119,9 @@ const ogImg = await getImage({
 <Layout
   title="About Dana Larsen | Canadian Drug Policy Reform Activist"
   description="Three decades of drug policy activism: from editing Cannabis Culture Magazine to founding dispensaries, drug-testing services, and reform campaigns across Canada."
-  url="https://www.danalarsen.com/about"
   schemaType="AboutPage"
-  ogImage={`https://www.danalarsen.com${ogImg.src}`}
+  ogImage={new URL(ogImg.src, Astro.site).href}
+  ogType="profile"
 >
   <Nav variant="onlight" />
   <main id="main-content" class="about-page">
