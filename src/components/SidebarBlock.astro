@@ -14,7 +14,8 @@ import sidebarUnderline from '@graphics/sidebar-underline.svg?raw'
     viewAllHref && (
       <div class="view-all-container">
         <a href={viewAllHref} class="view-all-link">
-          View all &rarr;
+          View all<span class="sr-only"> {title}</span>
+          <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
     )

@@ -149,11 +149,20 @@ import Button from '@components/Button.astro'
     translate: -50% -50%;
     border-radius: 50%;
     border: 2px solid var(--accent);
-    animation: broadcast 6s ease-out infinite;
+    opacity: 0;
   }
 
-  .dana-icon::after {
-    animation-delay: 4s;
+  /* One short broadcast burst each time the section scrolls into view (the
+     script toggles .is-broadcasting). It must finish within 5 seconds:
+     WCAG 2.2.2 (Level A) requires a pause control for automatic motion that
+     runs longer. Second ring: 1.2s delay + 3.4s = done at 4.6s. */
+  .dana-icon.is-broadcasting::before,
+  .dana-icon.is-broadcasting::after {
+    animation: broadcast 3.4s ease-out forwards;
+  }
+
+  .dana-icon.is-broadcasting::after {
+    animation-delay: 1.2s;
   }
 
   /* The rings only exist as animation — hide them entirely without it */
@@ -353,6 +362,18 @@ import Button from '@components/Button.astro'
   // inline. Without JS the form falls back to a normal POST that lands on
   // /newsletter/thanks. (Netlify only processes forms on deployed sites,
   // so locally this always shows the error state.)
+  // Replay the icon's broadcast rings each time the section comes into view
+  // (CSS keeps the burst under 5s; reduced-motion users never see the rings)
+  const danaIcon = document.querySelector('.dana-icon')
+  if (danaIcon) {
+    new IntersectionObserver(
+      ([entry]) => {
+        danaIcon.classList.toggle('is-broadcasting', entry.isIntersecting)
+      },
+      { threshold: 0.5 },
+    ).observe(danaIcon)
+  }
+
   const form = document.querySelector('.newsletter-input') as HTMLFormElement
   const status = document.querySelector('.newsletter-status') as HTMLElement
   const button = form.querySelector(

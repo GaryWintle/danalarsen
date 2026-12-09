@@ -57,6 +57,11 @@ const Component = href ? 'a' : 'button'
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    /* overflow: hidden + the button's line-height: 1 makes this box exactly
+       1em tall, which clips descenders (g, y, p). Pad it so they fit, and
+       cancel the padding with a negative margin so button height is unchanged. */
+    padding-block: 0.15em;
+    margin-block: -0.15em;
   }
 
   .ext-icon {
@@ -69,9 +74,12 @@ const Component = href ? 'a' : 'button'
     height: 1em;
   }
 
+  /* The ring takes the button's own fill colour, not its (white) text colour:
+     a white ring vanished on light backgrounds. The fill is already designed
+     to stand out from the page, so the ring does too, offset by a gap. */
   button:focus-visible,
   a:focus-visible {
-    outline: var(--focus-ring);
+    outline: 2px solid var(--btn-ring);
     outline-offset: 3px;
   }
 
@@ -83,6 +91,7 @@ const Component = href ? 'a' : 'button'
   }
 
   .primary {
+    --btn-ring: var(--btn-ring-override, var(--focus-ring-primary));
     background-color: var(--button-primary);
     box-shadow: var(--button-primary-shadow);
     /* border: 2px solid var(--orange-300); */
@@ -94,6 +103,7 @@ const Component = href ? 'a' : 'button'
   }
 
   .secondary {
+    --btn-ring: var(--btn-ring-override, var(--focus-ring-secondary));
     background-color: var(--button-secondary);
     box-shadow: var(--button-secondary-shadow);
     transition: all 250ms ease-out;

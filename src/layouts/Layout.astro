@@ -252,22 +252,27 @@ const schema = {
 </html>
 
 <style>
+  /* Off-screen until focused, then a solid, readable chip over the nav */
   .skip-link {
     position: absolute;
-    top: -40px;
-    left: 0;
+    top: 0.625rem;
+    left: 0.625rem;
     z-index: 1000;
-    padding: 0.5rem 1rem;
-    background: var(--color-bg);
-    color: var(--color-text);
+    padding: var(--sp-03) var(--sp-05);
+    background: var(--bg-surface);
+    color: var(--text-title);
+    font-family: var(--font-body);
+    font-size: var(--font-02);
+    font-weight: var(--font-weight-semibold);
     text-decoration: none;
-    font-weight: 600;
-    border: 2px solid var(--color-primary);
-    border-radius: 0.25rem;
+    border-radius: var(--br-01);
+    box-shadow: var(--shadow-mid);
+    transform: translateY(-200%);
   }
 
   .skip-link:focus {
-    top: 0.625rem;
-    left: 0.625rem;
+    transform: none;
+    outline: 2px solid var(--text-link);
+    outline-offset: 2px;
   }
 </style>

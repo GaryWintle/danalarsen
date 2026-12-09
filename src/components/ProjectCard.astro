@@ -6,7 +6,8 @@ const { src, title, text, url, href } = Astro.props
 
 <div class="card">
   <div class="card-image-container">
-    <Image src={src} alt={title} loading="lazy" />
+    <!-- alt="" : decorative; the h3 below already names the card -->
+    <Image src={src} alt="" loading="lazy" />
     <div class="card-text-container">
       <h3>{title}</h3>
       <p class="body-text">
@@ -175,10 +176,10 @@ const { src, title, text, url, href } = Astro.props
       z-index: 2;
     }
 
-    .card-text-container h3 {
+    /* .card-text-container h3 {
       font-size: var(--font-06);
       font-weight: var(--font-weight-bold);
-    }
+    } */
 
     .body-text {
       margin-bottom: var(--sp-04);

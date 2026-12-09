@@ -33,6 +33,7 @@ const isExternal = href.startsWith('http')
         <time datetime={newsDateTime} class="news-date"> {newsDate}</time>
       </div>
     </div>
+    {isExternal && <span class="sr-only">(opens in new tab)</span>}
   </a>
 </li>
 
@@ -54,7 +55,9 @@ const isExternal = href.startsWith('http')
   }
 
   .news-link:focus-visible {
-    outline: var(--focus-ring);
+    /* explicit colour: the link has none set, so currentColor was the
+       browser's default link blue */
+    outline: 2px solid var(--text-link);
     outline-offset: 1px;
     border-radius: 4px;
   }

@@ -38,7 +38,10 @@
   --orange-300: oklch(64% 0.17 37); /* graphics: 3.2:1 light / 4.9:1 dark */
   --orange-400: oklab(
     57.102% 0.12955 0.11524
-  ); /* text-safe: 4.65:1 on bg-page, 4.93:1 under white */
+  ); /* button fill: white text on it passes. As text it only gets 4.1:1 on
+        bg-page, so orange text uses --orange-500 below */
+  /* text-safe on light: 5.1:1 bg-page, 4.7:1 surface-tint, 5.6:1 bg-surface */
+  --orange-500: oklch(52% 0.17 42);
 
   /* Brand blue ramp */
   --blue-100: oklch(84% 0.18 190); /* bright cyan — highlights on dark only */
@@ -52,7 +55,7 @@
 
   /* Neutral / gray-blue scale (100–600 light-mode, 700–800 dark-mode) */
   --neutral-100: oklch(97.913% 0.00011 271.152);
-  --neutral-200: oklch(96% 0.006 240);
+  --neutral-200: oklch(95% 0.009 240);
   --neutral-300: oklch(92% 0.015 227);
   --neutral-400: oklch(
     76% 0.025 237
@@ -102,8 +105,8 @@
 
   /* Accents */
   --accent: var(--blue-100); /* bright highlight — dark surfaces only */
-  --accent-warm: var(--orange-400); /* orange text & active markers */
-  --accent-warm: light-dark(var(--orange-400), var(--orange-200));
+  --accent-warm: var(--orange-500); /* orange text & active markers */
+  --accent-warm: light-dark(var(--orange-500), var(--orange-200));
 
   /* Buttons — identical in both themes (self-contained contrast) */
   --button-primary: var(--orange-400);
@@ -127,6 +130,13 @@
 
   /* Accessibility — currentColor adapts to any surface automatically */
   --focus-ring: 2px solid currentColor;
+  /* Button rings can't use currentColor (white text). They follow the button
+     fill in light mode, and a lighter tint in dark mode so they stand out
+     against the dark page. --focus-ring-ondark is for always-dark areas
+     like the hero photo. */
+  --focus-ring-primary: light-dark(var(--orange-400), var(--orange-200));
+  --focus-ring-secondary: light-dark(var(--blue-300), var(--blue-200));
+  --focus-ring-ondark: var(--blue-100);
 
   /* Overlays */
   --photo-underglow: linear-gradient(
@@ -205,7 +215,7 @@
   --layout-02: clamp(2.625rem, 4.5vw, 3rem);
   --layout-03: clamp(3.4375rem, 5vw, 4.625rem);
   --section-block: clamp(6.25rem, 8vw, 9.375rem);
-  --section-inline: clamp(2rem, 4.5vw, 2.625rem);
+  --section-inline: clamp(1.5rem, 4.5vw, 2.625rem);
   --section-width: min(100%, 67.5rem);
   --max-width: min(100%, 94.5rem);
 
@@ -223,7 +233,7 @@
   /* Section titles (h2). The rem + vw middle keeps phones from bottoming
      out at the floor the way a bare 4vw does: 28px on small phones, ~29px
      at 390px, growing smoothly to the same 40px cap as --font-05 by ~830px. */
-  --font-title: clamp(1.75rem, 1.2rem + 2.5vw, 2.5rem);
+  --font-title: clamp(1.55rem, 0.2rem + 2.5vw, 2.5rem);
 
   /* Font weights */
   --font-weight-normal: 400;

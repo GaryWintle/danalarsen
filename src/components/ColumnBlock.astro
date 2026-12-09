@@ -29,6 +29,7 @@ const isExternal = href.startsWith('http')
         <time datetime={dateTime} class="news-date">{date}</time>
       </div>
     </div>
+    {isExternal && <span class="sr-only">(opens in new tab)</span>}
   </a>
 </li>
 
@@ -40,7 +41,7 @@ const isExternal = href.startsWith('http')
   }
 
   .column-link:focus-visible {
-    outline: var(--focus-ring);
+    outline: 2px solid var(--text-link);
     outline-offset: 1px;
     border-radius: 4px;
   }

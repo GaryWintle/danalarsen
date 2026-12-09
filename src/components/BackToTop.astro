@@ -43,20 +43,26 @@
     color: var(--text-body-ondark);
     box-shadow: var(--shadow-mid);
 
-    /* Hidden by default */
+    /* Hidden by default. visibility (not just opacity) also removes it from
+       the tab order, so keyboard users never land on an invisible button.
+       It flips after the fade-out finishes, and instantly on fade-in. */
     opacity: 0;
+    visibility: hidden;
     transform: translateY(0.625rem) scale(0.9);
     pointer-events: none;
     transition:
       opacity 300ms ease,
       transform 300ms ease,
-      background-color 250ms ease-out;
+      background-color 250ms ease-out,
+      visibility 0s linear 300ms;
   }
 
   #back-to-top.visible {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0) scale(1);
     pointer-events: auto;
+    transition-delay: 0s;
   }
 
   #back-to-top:hover,
@@ -75,7 +81,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     #back-to-top {
-      transition: opacity 150ms ease;
+      transition:
+        opacity 150ms ease,
+        visibility 0s linear 150ms;
       transform: none;
     }
     #back-to-top.visible {
@@ -120,6 +128,11 @@
       '(prefers-reduced-motion: reduce)',
     ).matches
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+    // The button hides once we're at the top, so hand focus to the start of
+    // the page (the logo link) rather than leaving it on a hidden element
+    document
+      .querySelector<HTMLElement>('.logo-link')
+      ?.focus({ preventScroll: true })
   })
 
   toggle()

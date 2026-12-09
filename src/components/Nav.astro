@@ -29,7 +29,7 @@ const { variant = 'ondark' } = Astro.props
       <li>
         <a
           href="https://facebook.com/danalarsen"
-          aria-label="Follow Dana Larsen on Facebook"
+          aria-label="Follow Dana Larsen on Facebook (opens in new tab)"
           rel="noopener noreferrer"
           target="_blank"><div class="social-icon" set:html={Facebook} /></a
         >
@@ -37,7 +37,7 @@ const { variant = 'ondark' } = Astro.props
       <li>
         <a
           href="https://instagram.com/danalarsen"
-          aria-label="Follow Dana Larsen on Instagram"
+          aria-label="Follow Dana Larsen on Instagram (opens in new tab)"
           rel="noopener noreferrer"
           target="_blank"><div class="social-icon" set:html={Instagram} /></a
         >
@@ -45,7 +45,7 @@ const { variant = 'ondark' } = Astro.props
       <li>
         <a
           href="https://x.com/danalarsen"
-          aria-label="Follow Dana Larsen on X (formerly Twitter)"
+          aria-label="Follow Dana Larsen on X, formerly Twitter (opens in new tab)"
           rel="noopener noreferrer"
           target="_blank"><div class="social-icon" set:html={X} /></a
         >
@@ -101,6 +101,7 @@ const { variant = 'ondark' } = Astro.props
   id="mobile-drawer"
   aria-hidden="true"
   role="dialog"
+  aria-modal="true"
   aria-label="Navigation menu"
   inert
 >
@@ -156,7 +157,7 @@ const { variant = 'ondark' } = Astro.props
       <li>
         <a
           href="https://facebook.com/danalarsen"
-          aria-label="Follow Dana Larsen on Facebook"
+          aria-label="Follow Dana Larsen on Facebook (opens in new tab)"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -166,7 +167,7 @@ const { variant = 'ondark' } = Astro.props
       <li>
         <a
           href="https://instagram.com/danalarsen"
-          aria-label="Follow Dana Larsen on Instagram"
+          aria-label="Follow Dana Larsen on Instagram (opens in new tab)"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -176,7 +177,7 @@ const { variant = 'ondark' } = Astro.props
       <li>
         <a
           href="https://x.com/danalarsen"
-          aria-label="Follow Dana Larsen on X (formerly Twitter)"
+          aria-label="Follow Dana Larsen on X, formerly Twitter (opens in new tab)"
           rel="noopener noreferrer"
           target="_blank"
         >
@@ -226,8 +227,33 @@ const { variant = 'ondark' } = Astro.props
   })
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+    if (!drawer.classList.contains('is-open')) return
+
+    if (e.key === 'Escape') {
       closeDrawer()
+      return
+    }
+
+    // Keep Tab cycling inside the open drawer instead of wandering into
+    // the hidden page behind the backdrop
+    if (e.key === 'Tab') {
+      const focusables = Array.from(
+        drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      ).filter((el) => el.offsetParent !== null)
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (!first || !last) return
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      } else if (!drawer.contains(document.activeElement)) {
+        e.preventDefault()
+        first.focus()
+      }
     }
   })
 </script>
@@ -311,6 +337,23 @@ const { variant = 'ondark' } = Astro.props
     outline: var(--focus-ring);
     outline-offset: 4px;
     border-radius: 4px;
+  }
+
+  /* Logo and social icons: set color so the currentColor focus ring
+     matches the variant's ink instead of the browser's default link blue */
+  .logo-link {
+    display: block;
+    color: var(--nav-ink);
+  }
+  .social-group a {
+    display: block;
+    color: var(--social-ink);
+  }
+  .logo-link:focus-visible,
+  .social-group a:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 4px;
+    border-radius: var(--br-01);
   }
 
   .nav-link:hover::after,
