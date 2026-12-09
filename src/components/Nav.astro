@@ -1,8 +1,7 @@
 ---
 import Logo from '@graphics/dl-logo.svg?raw'
-import Facebook from '@graphics/socials/facebook-base.svg?raw'
-import Instagram from '@graphics/socials/instagram-base.svg?raw'
-import X from '@graphics/socials/x-base.svg?raw'
+import Bluesky from '@graphics/socials/bluesky-base.svg?raw'
+import YouTube from '@graphics/socials/youtube-base.svg?raw'
 import ThemeToggle from '@components/ThemeToggle.astro'
 
 interface Props {
@@ -28,26 +27,18 @@ const { variant = 'ondark' } = Astro.props
     <ul class="links social-group">
       <li>
         <a
-          href="https://facebook.com/danalarsen"
-          aria-label="Follow Dana Larsen on Facebook (opens in new tab)"
+          href="https://bsky.app/profile/danalarsen.bsky.social"
+          aria-label="Follow Dana Larsen on Bluesky (opens in new tab)"
           rel="noopener noreferrer"
-          target="_blank"><div class="social-icon" set:html={Facebook} /></a
+          target="_blank"><div class="social-icon" set:html={Bluesky} /></a
         >
       </li>
       <li>
         <a
-          href="https://instagram.com/danalarsen"
-          aria-label="Follow Dana Larsen on Instagram (opens in new tab)"
+          href="https://www.youtube.com/@dankarson/videos"
+          aria-label="Watch Dana Larsen on YouTube (opens in new tab)"
           rel="noopener noreferrer"
-          target="_blank"><div class="social-icon" set:html={Instagram} /></a
-        >
-      </li>
-      <li>
-        <a
-          href="https://x.com/danalarsen"
-          aria-label="Follow Dana Larsen on X, formerly Twitter (opens in new tab)"
-          rel="noopener noreferrer"
-          target="_blank"><div class="social-icon" set:html={X} /></a
+          target="_blank"><div class="social-icon" set:html={YouTube} /></a
         >
       </li>
     </ul>
@@ -156,32 +147,22 @@ const { variant = 'ondark' } = Astro.props
     <ul class="drawer-socials">
       <li>
         <a
-          href="https://facebook.com/danalarsen"
-          aria-label="Follow Dana Larsen on Facebook (opens in new tab)"
+          href="https://bsky.app/profile/danalarsen.bsky.social"
+          aria-label="Follow Dana Larsen on Bluesky (opens in new tab)"
           rel="noopener noreferrer"
           target="_blank"
         >
-          <div set:html={Facebook} />
+          <div set:html={Bluesky} />
         </a>
       </li>
       <li>
         <a
-          href="https://instagram.com/danalarsen"
-          aria-label="Follow Dana Larsen on Instagram (opens in new tab)"
+          href="https://www.youtube.com/@dankarson/videos"
+          aria-label="Watch Dana Larsen on YouTube (opens in new tab)"
           rel="noopener noreferrer"
           target="_blank"
         >
-          <div set:html={Instagram} />
-        </a>
-      </li>
-      <li>
-        <a
-          href="https://x.com/danalarsen"
-          aria-label="Follow Dana Larsen on X, formerly Twitter (opens in new tab)"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <div set:html={X} />
+          <div set:html={YouTube} />
         </a>
       </li>
     </ul>
