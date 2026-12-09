@@ -1,0 +1,76 @@
+# Dana's career timeline on /about — one entry per era, shown in this order.
+# Edited through the CMS (About Page → Career Timeline). Each era's link
+# anchor is generated from its title, so there is no id to maintain.
+# Body text is Markdown: **bold**, *italics*, a blank line between paragraphs.
+# DRAFT COPY: written from public sources as filler until Dana supplies his own.
+eras:
+  - title: Editor of Cannabis Culture Magazine
+    label: Editor of Cannabis Culture Magazine
+    years: 1994–2005
+    image: ./images/about-cannabisculture.png
+    imageAlt: "Cover of Cannabis Culture Magazine, 'The Magazine of the Marijuana Millennium'"
+    body: |-
+      Dana Larsen's career in cannabis activism began in print. In 1994 he became the founding editor of *Cannabis Canada*, the Vancouver magazine that grew into **Cannabis Culture**, one of the most widely read cannabis publications in the world.
+
+      Over more than a decade and 54 issues, Larsen helped turn the magazine into a voice for legalization, medical marijuana patients and the growing movement against cannabis prohibition in Canada. Its coverage of raids, court cases and grassroots protests gave Canadian drug policy reform a national platform long before legalization was taken seriously in Ottawa.
+
+  - title: Co-founds the BC Marijuana Party
+    label: Co-founds the BC Marijuana Party
+    years: '2000'
+    image: ./images/about-bcmarijuanaparty.jpg
+    imageAlt: Cannabis Culture headquarters signage for the BC Marijuana Party
+    body: |-
+      In 2000 Dana Larsen became a founding member of both the **BC Marijuana Party** and the federal Marijuana Party of Canada, bringing cannabis legalization onto the ballot. He ran as a candidate in the 2000 federal election and the 2001 British Columbia election, and went on to lead the BC Marijuana Party.
+
+      Larsen later joined the NDP, founding *End Prohibition: NDP Against the Drug War* and running for the leadership of the BC NDP in 2011, carrying the case for ending the war on drugs into mainstream Canadian politics.
+
+  - title: Opens The Medicinal Cannabis Dispensary
+    label: The Medicinal Cannabis Dispensary
+    years: '2008'
+    image: ./images/about-cannabisdispensary.jpeg
+    imageAlt: Dana Larsen holding cannabis at The Medicinal Cannabis Dispensary
+    body: |-
+      In November 2008 Dana Larsen opened **The Medicinal Cannabis Dispensary** on East Hastings Street in Vancouver, run by the non-profit Vancouver Dispensary Society. It gave medical cannabis patients safe access to quality medicine at a time when the federal program left most of them behind.
+
+      A second location followed in Vancouver's West End in 2010. Through years of legal battles with the city and a provincial raid, the dispensary kept serving patients, and it became one of the longest-running cannabis dispensaries in Canada.
+
+  - title: Leads the Sensible BC referendum campaign
+    label: Sensible BC campaign
+    years: '2013'
+    image: ./images/about-sensiblebc.jpg
+    imageAlt: "Dana Larsen speaking at a Sensible BC 'Decriminalize Cannabis' campaign event"
+    body: |-
+      Dana Larsen founded and led **Sensible BC**, a citizen's initiative to force a provincial referendum on cannabis decriminalization in British Columbia. He toured the province in the campaign's "Cannabus", visiting dozens of towns to build support.
+
+      In 90 days in late 2013, about 4,000 volunteers gathered more than **202,000 signatures**, one of the largest totals ever collected for a referendum effort in BC. The campaign fell short of the legal threshold, but it showed the depth of public support for cannabis reform and helped push legalization to the centre of Canadian politics.
+
+  - title: Launches Get Your Drugs Tested
+    label: Get Your Drugs Tested
+    years: '2019'
+    image: ./images/about-getyourdrugstested.jpg
+    imageAlt: Dana Larsen outside the Get Your Drugs Tested storefront
+    body: |-
+      With overdose deaths rising across Canada, Dana Larsen launched **Get Your Drugs Tested** in 2019, a free and anonymous drug checking service in Vancouver. Using FTIR spectrometers and fentanyl test strips, the service tells people exactly what is in their drugs, in person or by mail.
+
+      Get Your Drugs Tested has analyzed tens of thousands of samples and has been called the busiest free street drug testing centre in the world. It takes no government funding: it is paid for entirely by Larsen's dispensaries, putting harm reduction into practice every day.
+
+  - title: Opens The Medicinal Mushroom Dispensary
+    label: The Medicinal Mushroom Dispensary
+    years: '2019'
+    image: ./images/about-mushroomdispensary.webp
+    imageAlt: Dana Larsen holding permits outside the Medicinal Mushroom Dispensary
+    body: |-
+      In 2019 Dana Larsen opened **The Medicinal Mushroom Dispensary**, providing psilocybin mushrooms and microdoses by mail across Canada. Storefronts in Vancouver followed, alongside **The Coca Leaf Cafe**, which serves traditional coca tea.
+
+      Larsen has defended the mushroom dispensary through police raids and licensing fights with the City of Vancouver, arguing that people deserve safe, legal access to psilocybin and other plant medicines, just as they now have with cannabis.
+
+  - title: The fight continues...
+    label: The fight continues...
+    years: Today
+    ghost: Now
+    image: ./images/about-fight-continues.jpg
+    imageAlt: Dana Larsen lighting a cigarette on a rooftop at dusk, city towers in the background
+    body: |-
+      Cannabis is legal in Canada, but Dana Larsen's work is far from over. Through the **Overgrow Canada** campaign he gave away millions of free cannabis seeds to tens of thousands of Canadians, and he continues to challenge drug laws through civil disobedience, public education and the courts.
+
+      Today Larsen runs The Medicinal Cannabis Dispensary, The Medicinal Mushroom Dispensary, The Coca Leaf Cafe, Get Your Drugs Tested and **Pothead Books**, the publisher of his own books on cannabis history and culture. His goal remains the same as it was three decades ago: to end the war on drugs in Canada and around the world.

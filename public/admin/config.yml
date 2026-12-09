@@ -15,6 +15,10 @@ backend:
     deleteMedia: Delete "{{path}}" - {{author-name}} <{{author-login}}> via DecapBridge
     openAuthoring: Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge
 
+# Lets `npx decap-server` edit local files when the CMS runs on localhost
+# (ignored on the live site)
+local_backend: true
+
 # Better Decap + Bridge logo (optional)
 logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 
@@ -86,3 +90,58 @@ collections:
         widget: 'string'
         hint: 'Full URL including https:// (e.g. https://thegeorgiastraight.com/...)'
         pattern: ['^https?://', 'Must be a full URL starting with https://']
+
+  - name: 'about'
+    label: 'About Page'
+    editor:
+      preview: false
+    files:
+      - name: 'eras'
+        label: 'Career Timeline'
+        file: 'src/content/about/eras.yaml'
+        fields:
+          - label: 'Eras'
+            name: 'eras'
+            widget: 'list'
+            label_singular: 'Era'
+            summary: '{{fields.years}} — {{fields.title}}'
+            hint: 'Shown top to bottom on the About page. Drag to reorder.'
+            fields:
+              - label: 'Title'
+                name: 'title'
+                widget: 'string'
+                hint: 'Era heading, e.g. Opens The Medicinal Cannabis Dispensary'
+              - label: 'Years'
+                name: 'years'
+                widget: 'string'
+                hint: 'Date badge, e.g. 2008 or 1994–2005 (or a word like Today)'
+              - label: 'Side timeline text'
+                name: 'label'
+                widget: 'string'
+                required: false
+                hint: 'Short text in the side timeline. Leave empty to reuse the title.'
+              - label: 'Watermark'
+                name: 'ghost'
+                widget: 'string'
+                required: false
+                hint: 'Large faded year behind the era. Leave empty to use the first year above.'
+              - label: 'Photo'
+                name: 'image'
+                widget: 'image'
+                required: false
+                choose_url: false
+                media_folder: '/src/content/about/images'
+                public_folder: './images'
+                hint: 'Landscape photos work best (shown at 4:3).'
+              - label: 'Photo description'
+                name: 'imageAlt'
+                widget: 'string'
+                required: false
+                hint: 'Describe the photo for people who cannot see it, e.g. Dana speaking at a rally. Required when there is a photo.'
+              - label: 'Text'
+                name: 'body'
+                widget: 'markdown'
+                buttons: ['bold', 'italic', 'link']
+                editor_components: []
+                modes: ['rich_text']
+                hint: 'Leave a blank line between paragraphs.'

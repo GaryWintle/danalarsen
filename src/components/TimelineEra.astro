@@ -140,6 +140,22 @@ const ghost = Astro.props.ghost ?? years.match(/\d{4}/)?.[0] ?? years
     max-width: 60ch;
   }
 
+  /* Body is CMS Markdown, so it may carry links */
+  .era-body :global(a) {
+    color: var(--text-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .era-body :global(a:hover) {
+    color: var(--text-link-hover);
+  }
+
+  .era-body :global(strong) {
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-strong);
+  }
+
   /* Soft rise-in on first reveal. The hidden state is only ever applied by
      the page script (and only to below-fold blocks), so content stays
      visible without JS. Removed entirely under reduced motion. */

@@ -6,104 +6,24 @@ import BackToTop from '@components/BackToTop.astro'
 import Button from '@components/Button.astro'
 import TimelineEra from '@components/TimelineEra.astro'
 import { getImage, Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
+import { marked } from 'marked'
 import aboutImage from '@images/image-about-page-header.png'
-import cannabisCultureImage from '@images/about-timeline/about-cannabisculture.png'
-import bcMarijuanaPartyImage from '@images/about-timeline/about-bcmarijuanaparty.jpg'
-import dispensaryImage from '@images/about-timeline/about-cannabisdispensary.jpeg'
-import sensibleBcImage from '@images/about-timeline/about-sensiblebc.jpg'
-import drugTestingImage from '@images/about-timeline/about-getyourdrugstested.jpg'
-import mushroomDispensaryImage from '@images/about-timeline/about-mushroomdispensary.webp'
-import fightContinuesImage from '@images/about-timeline/about-fight-continues.jpg'
 import splash01Image from '@images/about-timeline/about-splash01.webp'
 import splash02Image from '@images/about-timeline/about-splash02.jpg'
 
-const fillerCopy = [
-  'Lorem ipsum dolor sit amet consectetur. Fames nec semper duis viverra. Viverra volutpat nascetur est quis enim sit. Nulla dignissim duis porta sodales iaculis tellus hendrerit, lobortis tortor elementum pellentesque diam varius faucibus et id ipsum.',
-  'Non nam aenean nullam lorem. Sociis et eget euismod mauris donec integer eget egestas. Gravida turpis nunc eget felis magna sapien amet, egestas sodales eget id aliquam id suspendisse.',
-]
-
-// The single source of truth for the timeline: each entry renders one
-// <TimelineEra> block AND one rail entry, so they can never drift apart.
-//   id     — anchor (rail links to #id)
-//   years  — date badge in the block AND the rail ("sub-title")
-//   label  — short rail text (block title used if you omit it)
-//   title  — era heading
-//   body   — paragraphs for the block (swap fillerCopy for real copy)
-//   image  — optional: import a photo above and set image/imageAlt here
-// TODO: dates and titles are placeholders — verify every one with Dana
-// before launch.
-const eras = [
-  {
-    id: 'cannabis-culture',
-    years: '1994–2004',
-    label: 'Editor of Cannabis Culture Magazine',
-    title: 'Editor of Cannabis Culture Magazine',
-    body: fillerCopy,
-    image: cannabisCultureImage,
-    imageAlt:
-      "Cover of Cannabis Culture Magazine, 'The Magazine of the Marijuana Millennium'",
-  },
-  {
-    id: 'bc-marijuana-party',
-    years: '2001',
-    label: 'Co-founds the BC Marijuana Party',
-    title: 'Co-founds the BC Marijuana Party',
-    body: fillerCopy,
-    image: bcMarijuanaPartyImage,
-    imageAlt:
-      'Cannabis Culture headquarters signage for the BC Marijuana Party',
-  },
-  {
-    id: 'dispensary',
-    years: '2008',
-    label: 'The Medicinal Cannabis Dispensary',
-    title: 'Opens The Medicinal Cannabis Dispensary',
-    body: fillerCopy,
-    image: dispensaryImage,
-    imageAlt:
-      'Dana Larsen holding cannabis at The Medicinal Cannabis Dispensary',
-  },
-  {
-    id: 'sensible-bc',
-    years: '2013',
-    label: 'Sensible BC campaign',
-    title: 'Leads the Sensible BC referendum campaign',
-    body: fillerCopy,
-    image: sensibleBcImage,
-    imageAlt:
-      "Dana Larsen speaking at a Sensible BC 'Decriminalize Cannabis' campaign event",
-  },
-  {
-    id: 'drug-testing',
-    years: '2019',
-    label: 'Get Your Drugs Tested',
-    title: 'Launches Get Your Drugs Tested',
-    body: fillerCopy,
-    image: drugTestingImage,
-    imageAlt: 'Dana Larsen outside the Get Your Drugs Tested storefront',
-  },
-  {
-    id: 'mushroom-dispensary',
-    years: '2019',
-    label: 'The Medicinal Mushroom Dispensary',
-    title: 'Opens The Medicinal Mushroom Dispensary',
-    body: fillerCopy,
-    image: mushroomDispensaryImage,
-    imageAlt:
-      'Dana Larsen holding permits outside the Medicinal Mushroom Dispensary',
-  },
-  {
-    id: 'today',
-    years: 'Today',
-    ghost: 'Now',
-    label: 'The fight continues...',
-    title: 'The fight continues...',
-    body: fillerCopy,
-    image: fightContinuesImage,
-    imageAlt:
-      'Dana Larsen lighting a cigarette on a rooftop at dusk, city towers in the background',
-  },
-]
+// Timeline content lives in src/content/about/eras.yaml (editable in the
+// CMS: About Page → Career Timeline). Each era renders one <TimelineEra>
+// block AND one rail entry, so they can never drift apart. Body text is
+// Markdown, rendered to HTML here at build time.
+const eras = (await getCollection('eras'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => ({
+    ...data,
+    id,
+    label: data.label || data.title,
+    html: marked.parse(data.body, { async: false }),
+  }))
 
 // Social-share card for this page: Dana's header photo instead of the
 // site-wide default, cropped to the OG 1200x630 canvas
@@ -162,9 +82,7 @@ const ogImg = await getImage({
                 image={era.image}
                 imageAlt={era.imageAlt}
               >
-                {era.body.map((para) => (
-                  <p>{para}</p>
-                ))}
+                <Fragment set:html={era.html} />
               </TimelineEra>
             ))
           }
@@ -425,7 +343,7 @@ const ogImg = await getImage({
   }
 
   .rail-link:focus-visible {
-    outline: 2px solid var(--text-link);
+    outline: var(--focus-ring);
     outline-offset: 4px;
     border-radius: var(--br-01);
   }
