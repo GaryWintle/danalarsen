@@ -20,6 +20,12 @@ import columnsIcon from '@graphics/Icons/writer.svg?raw'
 import { getCollection } from 'astro:content'
 import { fetchOgImage } from '@utils/fetchOgImage'
 
+// Homepage sidebar: set to true to bring "Dana's Columns" back under
+// "Dana in the News". While columns are hidden, the news block is sticky on
+// desktop; both together are taller than a screen, so sticky turns off
+// automatically when columns are shown. Columns stay on /news either way.
+const SHOW_COLUMNS = false
+
 const newsItems = await getCollection('news')
 const columnItems = await getCollection('columns')
 
@@ -55,7 +61,7 @@ const latestColumns = [...columnItems]
   <Nav />
   <main id="main-content">
     <Hero />
-    <TwoColWrapper>
+    <TwoColWrapper stickySidebar={!SHOW_COLUMNS}>
       <Projects />
 
       <SidebarBlock
@@ -66,14 +72,20 @@ const latestColumns = [...columnItems]
       >
         {latestNews.map((item) => <NewsBlock {...item} />)}
       </SidebarBlock>
-      <SidebarBlock
-        slot="columns"
-        title="Dana's Columns"
-        icon={columnsIcon}
-        viewAllHref="/news"
-      >
-        {latestColumns.map((item) => <ColumnBlock {...item.data} />)}
-      </SidebarBlock>
+      {
+        SHOW_COLUMNS && (
+          <SidebarBlock
+            slot="columns"
+            title="Dana's Columns"
+            icon={columnsIcon}
+            viewAllHref="/news"
+          >
+            {latestColumns.map((item) => (
+              <ColumnBlock {...item.data} />
+            ))}
+          </SidebarBlock>
+        )
+      }
     </TwoColWrapper>
     <About />
     <Newsletter />

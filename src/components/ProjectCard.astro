@@ -45,11 +45,11 @@ const { src, title, text, url, href } = Astro.props
     overflow: hidden;
     background-color: var(--bg-surface);
     border-radius: var(--br-02);
-    box-shadow: var(--shadow-shallow);
+    box-shadow: var(--shadow-mid);
     border: var(--border-default);
     transition:
-      transform 280ms ease-out,
-      box-shadow 680ms ease-out;
+      transform 180ms ease-out,
+      box-shadow 380ms ease-out;
     position: relative;
   }
 
@@ -65,12 +65,6 @@ const { src, title, text, url, href } = Astro.props
     inset: 0; /* Covers the entire card */
     z-index: 10; /* Sits above card content */
   }
-
-  /* .card:hover,
-  .card:has(:focus-visible) {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-deep);
-  } */
 
   .card:hover,
   .card:focus-within {
@@ -98,8 +92,7 @@ const { src, title, text, url, href } = Astro.props
     aspect-ratio: 4 / 3;
     position: relative;
   }
-  /* Deliberate primitive: this decorative photo tint wants the vivid
-     mid-teal specifically, not whatever --text-link resolves to */
+
   .card-image-container::after {
     aspect-ratio: 4 / 3;
     content: '';
@@ -140,10 +133,33 @@ const { src, title, text, url, href } = Astro.props
   @media (max-width: 48rem) {
     .card {
       border: 2px solid var(--border-color);
+      height: 100%;
+      box-shadow: var(--shadow-deep);
     }
 
-    /* URL labels, not primary CTAs — body size and tighter tracking keep
-       long domains intact (tap-target height comes from the padding) */
+    .card-image-container {
+      aspect-ratio: 5 / 3;
+      position: relative;
+    }
+
+    .card-image-container::after {
+      aspect-ratio: 5 / 3;
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .card:hover .card-image-container::after,
+    .card:focus-within .card-image-container::after {
+      --gradient-percent: 20%;
+      --gradient-opacity: 0.3;
+      background: linear-gradient(
+        to top,
+        oklch(from var(--blue-200) l c h / var(--gradient-opacity)),
+        oklch(from var(--blue-200) l c h / 0) var(--gradient-percent)
+      );
+    }
+
     .card :global(.card-button) {
       font-size: var(--font-02);
       padding-inline: var(--sp-03);
@@ -152,14 +168,20 @@ const { src, title, text, url, href } = Astro.props
 
     .card-text-container {
       align-items: center;
-      gap: var(--sp-03);
+      gap: var(--sp-02);
       padding-inline: var(--sp-05);
-      padding-block: var(--sp-06);
+      padding-block-start: var(--sp-04);
+      padding-block-end: var(--sp-05);
       z-index: 2;
     }
 
+    .card-text-container h3 {
+      font-size: var(--font-06);
+      font-weight: var(--font-weight-bold);
+    }
+
     .body-text {
-      margin-bottom: var(--sp-05);
+      margin-bottom: var(--sp-04);
       text-align: center;
     }
   }

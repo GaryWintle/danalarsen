@@ -69,7 +69,7 @@ h1 {
 h2 {
   font-family: var(--font-header);
   color: var(--text-title);
-  font-size: var(--font-05);
+  font-size: var(--font-title);
   letter-spacing: -0.5px;
   line-height: 1.15;
   text-wrap: balance;
@@ -128,7 +128,7 @@ a {
   h1 {
     font-size: clamp(2.375rem, calc(6vw + 0.625rem), 3.75rem);
     letter-spacing: -0.5px;
-    line-height: 116%;
+    line-height: 110%;
     /* text-wrap: balance; */
   }
 

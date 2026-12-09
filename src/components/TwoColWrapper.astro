@@ -1,5 +1,11 @@
 ---
+interface Props {
+  /** Pin the sidebar while the projects column scrolls (desktop only).
+      Only use when the sidebar is shorter than the viewport. */
+  stickySidebar?: boolean
+}
 
+const { stickySidebar = false } = Astro.props
 ---
 
 <div class="two-column-wrapper">
@@ -9,8 +15,10 @@
 
   <!-- Sidebar -->
   <aside class="sidebar-section">
-    <slot name="news" />
-    <slot name="columns" />
+    <div class:list={['sidebar-inner', { sticky: stickySidebar }]}>
+      <slot name="news" />
+      <slot name="columns" />
+    </div>
   </aside>
 </div>
 
@@ -33,6 +41,31 @@
     grid-area: news;
     padding-block-start: calc(var(--section-block) - 24px);
     padding-inline: var(--section-inline);
+  }
+
+  /* Only while the sidebar sits beside the projects (the 60rem breakpoint
+     below stacks it on top). The aside stretches to the full row height,
+     which gives the sticky block room to travel. */
+  @media (width > 60rem) {
+    /* Mirror Projects' own block padding, so the sidebar title lines up with
+       the projects title and the sticky block stops level with the bottom
+       of the last cards. The bottom subtracts the "View all" row's padding
+       (SidebarBlock's --sp-03) so the link text, not its padding box,
+       meets the card edge. */
+    .sidebar-section {
+      padding-block: var(--section-block)
+        calc(var(--section-block) - var(--sp-03));
+    }
+
+    .sidebar-inner.sticky {
+      position: sticky;
+      top: var(--sp-06);
+    }
+
+    /* The block's own bottom margin would stop it short of that line */
+    .sidebar-inner.sticky > :global(:last-child) {
+      margin-block-end: 0;
+    }
   }
 
   @media (max-width: 60rem) {

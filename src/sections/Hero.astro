@@ -174,7 +174,10 @@ const desktopWebp = await getImage({ src: heroDesktop, format: 'webp' })
   @media (max-width: 60rem) {
     header {
       width: 100%;
-      height: 90dvh;
+      /* svh, not dvh: dvh tracks iOS Safari's collapsing address bar, so the
+         hero (and its object-fit: cover photo) would grow while scrolling.
+         svh is the viewport with the toolbar shown, which never changes. */
+      height: 90svh;
     }
 
     .hero-bg img {
@@ -197,9 +200,7 @@ const desktopWebp = await getImage({ src: heroDesktop, format: 'webp' })
       width: 100%;
       height: 100%;
     }
-    h1 {
-      line-height: 1.2;
-    }
+
     .buttons-container {
       width: 100%;
       display: flex;
@@ -233,7 +234,7 @@ const desktopWebp = await getImage({ src: heroDesktop, format: 'webp' })
       display: grid;
       place-items: center;
       width: 100%;
-      height: 100dvh;
+      height: 100svh; /* see the svh note in the tablet block above */
       position: relative;
     }
 

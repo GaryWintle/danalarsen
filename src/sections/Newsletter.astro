@@ -274,24 +274,39 @@ import Button from '@components/Button.astro'
        side — the light band runs edge to edge and butts straight against the
        dark About section above and the dark footer below, like the site's
        other full-width bands. No card shadow, no rounded corners. */
+
     .newsletter {
       padding: 0;
+      /* Icon offset from the band's top edge. The SVG carries ~40px of
+         transparent space above the disc, so 2.4rem puts the visible disc
+         ~80px down, matching the 5rem below the fine print. Raise or lower
+         this one value and the icon and the title under it move together. */
+      --nl-icon-top: 2.4rem;
     }
 
     .newsletter-container {
       border-radius: 0;
       box-shadow: none;
       /* Room for the head icon to sit fully inside the band (it no longer
-         overhangs onto the dark section above). See .dana-icon below. */
-      padding-block-start: 9rem;
+         overhangs onto the dark section above): icon offset + 6rem icon +
+         1.8rem gap to the title. See .dana-icon below. */
+      padding-block-start: calc(var(--nl-icon-top) + 7.8rem);
+      padding-block-end: 5rem;
     }
 
-    /* Tuck the icon inside the band instead of overhanging the top edge.
-       The SVG has ~26px of transparent padding above the visible disc (square
-       172 viewBox rendered into a 7.5rem-wide box), so top: 0.5rem lands the
-       disc ~2rem below the band's top edge. */
+    /* Tuck the icon inside the band instead of overhanging the top edge, and
+       run it 20% smaller than desktop (6rem vs 7.5rem). The broadcast rings
+       shrink with it so they still start at the disc's edge. Its offset from
+       the band's top edge comes from --nl-icon-top above. */
     .dana-icon {
-      top: 0.7rem;
+      top: var(--nl-icon-top);
+      width: 6rem;
+    }
+
+    .dana-icon::before,
+    .dana-icon::after {
+      width: 6rem;
+      height: 6rem;
     }
 
     .leaf-clip {
