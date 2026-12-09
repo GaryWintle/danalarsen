@@ -108,8 +108,8 @@ const desktopWebp = await getImage({ src: heroDesktop, format: 'webp' })
     height: 100%;
   }
   .buttons-container {
-    /* Hero is always a dark photo: use the bright focus ring on its buttons */
     --btn-ring-override: var(--focus-ring-ondark);
+    --btn-elevation: var(--shadow-hero-button);
     display: flex;
     gap: var(--sp-05);
     padding-inline: var(--sp-02);
