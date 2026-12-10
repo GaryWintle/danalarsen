@@ -49,12 +49,13 @@ const { stickySidebar = false } = Astro.props
   @media (width > 60rem) {
     /* Mirror Projects' own block padding, so the sidebar title lines up with
        the projects title and the sticky block stops level with the bottom
-       of the last cards. The bottom subtracts the "View all" row's padding
-       (SidebarBlock's --sp-03) so the link text, not its padding box,
-       meets the card edge. */
+       of the last cards. The bottom subtracts the space under the "View all"
+       text (SidebarBlock: --sp-01 row padding + 12px from centring the 20px
+       text in its 44px tap target = 16px, i.e. --sp-04) so the link text,
+       not its hit area, meets the card edge. */
     .sidebar-section {
       padding-block: var(--section-block)
-        calc(var(--section-block) - var(--sp-03));
+        calc(var(--section-block) - var(--sp-04));
     }
 
     .sidebar-inner.sticky {

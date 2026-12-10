@@ -85,6 +85,11 @@ const projectCards = [
     padding-block-end: var(--layout-01);
   }
 
+  /* This title only: 25% larger than the shared section-title size */
+  h2 {
+    font-size: calc(var(--font-title) * 1.25);
+  }
+
   .wrapper {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr));

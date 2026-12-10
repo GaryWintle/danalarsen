@@ -58,10 +58,16 @@ import YouTube from '@graphics/socials/youtube-base.svg?raw'
 
   .footer-links-container {
     display: flex;
-    gap: var(--sp-03);
+    gap: var(--sp-01);
   }
 
+  /* Padding (not margin) grows the tap area past the 24px WCAG 2.2 minimum
+     without moving the text */
   .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: var(--sp-02);
     font-family: var(--font-body);
     font-size: var(--font-01);
     color: var(--text-title-ondark);
@@ -92,6 +98,27 @@ import YouTube from '@graphics/socials/youtube-base.svg?raw'
   @media (max-width: 48rem) {
     .footer-socials-container {
       display: none;
+    }
+  }
+
+  /* Phones: logo, links and copyright stack in one centred column, so the
+     links get the full width and the three no longer fight for one row */
+  @media (max-width: 40rem) {
+    .footer-container {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      row-gap: var(--sp-02);
+      padding-block: var(--sp-05);
+    }
+
+    .footer-links-container {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--sp-02);
+    }
+
+    .nav-link {
+      padding-inline: var(--sp-03);
     }
   }
 </style>

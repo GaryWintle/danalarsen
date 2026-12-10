@@ -55,7 +55,7 @@ import Button from '@components/Button.astro'
         aria-describedby="newsletter-privacy"
       />
 
-      <Button type="submit">Subscribe Today!</Button>
+      <Button type="submit">Subscribe Today</Button>
     </form>
     <p class="newsletter-status" role="status"></p>
     <p id="newsletter-privacy" class="fine-print">
@@ -210,10 +210,10 @@ import Button from '@components/Button.astro'
     color: var(--text-strong);
     background-color: oklch(from var(--bg-surface) l c h / 0.7);
     backdrop-filter: blur(8px);
-    border: var(--border-default);
+    border: 2px solid var(--border-color);
     padding: var(--sp-04) var(--sp-04);
     border-radius: var(--br-01);
-    text-align: center;
+    text-align: start;
     box-shadow: var(--shadow-shallow);
     transition:
       border-color 0.2s ease,
@@ -221,14 +221,30 @@ import Button from '@components/Button.astro'
   }
   input::placeholder {
     color: var(--text-muted);
+    opacity: 1;
+    transition: opacity 900ms ease-out;
+  }
+  /* Clicking in clears the placeholder, so the user just starts typing */
+  input:focus::placeholder {
+    opacity: 0;
+    transition: none;
+  }
+  /* Before the section scrolls into view the placeholder waits hidden,
+     then fades in as a cue to type. The script only adds this class when
+     motion is allowed, so without JS it simply shows. */
+  .newsletter-input.placeholder-waiting input::placeholder {
+    opacity: 0;
+  }
+  input:placeholder-shown:not(:focus) {
+    text-align: center;
   }
   input:focus-visible {
-    border: 1px solid var(--input-focus);
+    border: 2px solid var(--input-focus);
     box-shadow: 0 0 0 3px oklch(from var(--input-focus) l c h / 0.2);
   }
 
   input:user-invalid {
-    border: 1px solid var(--input-error);
+    border: 2px solid var(--input-error);
     box-shadow: 0 0 0 3px oklch(from var(--input-error) l c h / 0.12);
   }
 
@@ -375,6 +391,21 @@ import Button from '@components/Button.astro'
   }
 
   const form = document.querySelector('.newsletter-input') as HTMLFormElement
+
+  // Fade the email placeholder in the first time the form scrolls into view
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    form.classList.add('placeholder-waiting')
+    const placeholderWatcher = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          form.classList.remove('placeholder-waiting')
+          placeholderWatcher.disconnect()
+        }
+      },
+      { threshold: 0.6 },
+    )
+    placeholderWatcher.observe(form)
+  }
   const status = document.querySelector('.newsletter-status') as HTMLElement
   const button = form.querySelector(
     'button[type="submit"]',

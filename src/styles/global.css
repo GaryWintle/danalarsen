@@ -70,7 +70,7 @@ h2 {
   font-family: var(--font-header);
   color: var(--text-title);
   font-size: var(--font-title);
-  letter-spacing: -0.5px;
+  letter-spacing: -0.7px;
   line-height: 1.15;
   text-wrap: balance;
 }
