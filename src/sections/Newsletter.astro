@@ -202,6 +202,12 @@ import Button from '@components/Button.astro'
     gap: var(--sp-05);
   }
 
+  /* display: flex above beats the browser's own [hidden] rule, so the
+     script's form.hidden = true (after a successful signup) did nothing */
+  .newsletter-input[hidden] {
+    display: none;
+  }
+
   input {
     width: 80%;
     font-size: var(--font-04);
@@ -256,6 +262,14 @@ import Button from '@components/Button.astro'
 
   .newsletter-status:empty {
     display: none;
+  }
+
+  /* Success: the form is gone, so the message takes its place at a larger
+     size (errors keep the small size, since the form is still showing) */
+  .newsletter-input[hidden] + .newsletter-status {
+    font-size: var(--font-04);
+    line-height: 1.3;
+    text-wrap: balance;
   }
 
   .newsletter-status.is-error {
