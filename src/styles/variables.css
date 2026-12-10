@@ -60,12 +60,15 @@
   --accent-warm: var(--orange-500);
   --accent-warm: light-dark(var(--orange-500), var(--orange-200));
 
-  /* Buttons — identical in both themes (self-contained contrast) */
+  /* Buttons */
   --button-primary: var(--orange-400);
   --button-primary-hover: oklch(from var(--orange-400) calc(l - 0.05) c h);
   --button-secondary: var(--blue-300);
   --button-secondary-hover: oklch(from var(--blue-300) calc(l - 0.05) c h);
   --button-text: var(--neutral-100);
+
+  /* Button Text */
+  --button-text-size: var(--font-03);
 
   /* Forms */
   --input-bg: var(--neutral-200);
@@ -130,11 +133,11 @@
     0 10px 20px
       light-dark(oklch(from var(--blue-300) l c h / 0.04), oklch(0% 0 0 / 0.32));
   --shadow-deep:
-    0 2px 3px
-      light-dark(oklch(from var(--blue-300) l c h / 0.05), oklch(0% 0 0 / 0.3)),
-    0 4px 12px
+    0 1px 5px
+      light-dark(oklch(from var(--blue-300) l c h / 0.06), oklch(0% 0 0 / 0.3)),
+    0 3px 14px
       light-dark(oklch(from var(--blue-300) l c h / 0.07), oklch(0% 0 0 / 0.36)),
-    0 6px 35px
+    0 4px 35px
       light-dark(oklch(from var(--blue-300) l c h / 0.09), oklch(0% 0 0 / 0.44));
 
   --button-primary-shadow:
