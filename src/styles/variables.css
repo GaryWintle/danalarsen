@@ -175,7 +175,7 @@
   /* Font sizes */
   --font-01: 0.875rem;
   --font-02: 1rem;
-  --font-03: 1.125rem;
+  --font-03: 1.1875rem;
   --font-04: clamp(1.4375rem, 3vw, 1.5rem);
   --font-05: clamp(1.5625rem, 4vw, 2.5rem);
   --font-06: clamp(1.8rem, 4vw, 3.5rem);
