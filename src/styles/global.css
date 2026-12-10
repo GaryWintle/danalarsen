@@ -77,9 +77,10 @@ h2 {
 
 h3 {
   font-family: var(--font-header);
-  font-weight: var(--font-weight-normal);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-title);
   font-size: var(--font-04);
+  letter-spacing: -0.3px;
   line-height: 100%;
   text-wrap: balance;
 }

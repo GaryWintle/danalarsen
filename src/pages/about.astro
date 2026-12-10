@@ -153,9 +153,6 @@ const ogImg = await getImage({
         </p>
         <div class="cta-actions">
           <Button color="primary" href="/contact">Contact Dana</Button>
-          <!-- Text link, not a secondary button: on this dark band a
-               blue button would blend into the background -->
-          <a class="cta-link" href="/news">See Dana in the Media</a>
         </div>
       </div>
     </section>
@@ -489,26 +486,6 @@ const ogImg = await getImage({
     align-items: center;
     gap: var(--sp-05);
     margin-block-start: var(--sp-03);
-  }
-
-  .cta-link {
-    font-family: var(--font-body);
-    font-size: var(--font-02);
-    font-weight: var(--font-weight-semibold);
-    color: var(--text-title-ondark);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    padding: var(--sp-03) var(--sp-02);
-  }
-
-  .cta-link:hover {
-    color: var(--accent);
-  }
-
-  .cta-link:focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: 4px;
-    border-radius: var(--br-01);
   }
 
   /* ---------------- Mobile ---------------- */

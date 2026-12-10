@@ -6,7 +6,9 @@ import YouTube from '@graphics/socials/youtube-base.svg?raw'
 
 <footer>
   <div class="footer-container">
-    <div class="logo" set:html={Logo} />
+    <a href="/" class="logo-link" aria-label="Dana Larsen - Return to homepage">
+      <div class="logo" set:html={Logo} />
+    </a>
 
     <ul class="footer-links-container">
       <li><a class="nav-link" href="/#projects">Projects</a></li>
@@ -50,6 +52,13 @@ import YouTube from '@graphics/socials/youtube-base.svg?raw'
     width: var(--max-width);
     padding-block: var(--sp-04);
     padding-inline: var(--section-inline);
+  }
+
+  /* color drives the currentColor focus ring, as on the social links */
+  .logo-link {
+    display: block;
+    justify-self: start;
+    color: var(--text-title-ondark);
   }
 
   .logo {
@@ -109,6 +118,10 @@ import YouTube from '@graphics/socials/youtube-base.svg?raw'
       justify-items: center;
       row-gap: var(--sp-02);
       padding-block: var(--sp-05);
+    }
+
+    .logo-link {
+      justify-self: center;
     }
 
     .footer-links-container {
