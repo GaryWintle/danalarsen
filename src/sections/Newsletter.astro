@@ -433,27 +433,17 @@ import Button from '@components/Button.astro'
     status.classList.remove('is-error')
     status.textContent = ''
 
-    const body = new URLSearchParams(
-      new FormData(form) as unknown as URLSearchParams,
-    ).toString()
-
     try {
-      // 1. Save the signup in Netlify Forms — the safety-net copy
+      // Saved in Netlify Forms. A Zapier automation then adds each new
+      // signup to Dana's NationBuilder list (sensiblebc) with email opt-in.
       const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body,
+        body: new URLSearchParams(
+          new FormData(form) as unknown as URLSearchParams,
+        ).toString(),
       })
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
-
-      // 2. Pass it on to Dana's NationBuilder list. If this step fails, the
-      //    signup is still safe in Netlify Forms, so the visitor still sees
-      //    success and the address can be imported into NationBuilder later.
-      fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body,
-      }).catch(() => {})
       form.hidden = true
       status.textContent = "You're in! Watch your inbox for updates from Dana."
     } catch {
