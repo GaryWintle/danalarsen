@@ -40,11 +40,6 @@ const { src, title, text, url, href } = Astro.props
     inherits: false;
   }
 
-  a {
-    font-size: var(--font-02);
-    font-weight: var(--font-weight-semibold);
-  }
-
   .card {
     width: 100%;
     height: max(28.125rem, 100%);
@@ -61,8 +56,13 @@ const { src, title, text, url, href } = Astro.props
 
   /* These buttons stretch to card width, so slimmer side padding just
      gives long domain names more room before they'd truncate */
+  /* Text size and weight live here, not on a bare `a`: that ties with
+     Button's own `a` rule, and the production build orders the CSS
+     differently from dev, so Button won and the text came out big */
   .card :global(.card-button) {
     padding-inline: var(--sp-04);
+    font-size: var(--font-02);
+    font-weight: var(--font-weight-semibold);
   }
 
   .card :global(.card-button)::after {
