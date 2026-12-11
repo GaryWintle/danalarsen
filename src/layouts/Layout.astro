@@ -56,6 +56,22 @@ const socialProfiles = [
   'https://www.youtube.com/@dankarson',
 ]
 
+// Organizations Dana founded — each becomes its own node in the graph below
+const ventures = [
+  { name: 'Pothead Books', url: 'https://potheadbooks.com/' },
+  {
+    name: 'The Medicinal Cannabis Dispensary',
+    url: 'https://cannabisdispensary.ca/',
+  },
+  { name: 'Get Your Drugs Tested', url: 'https://getyourdrugstested.com/' },
+  { name: 'Coca Leaf Cafe', url: 'https://cocaleafcafe.com/' },
+  {
+    name: 'The Medicinal Mushroom Dispensary',
+    url: 'https://mushroomdispensary.com/',
+  },
+  { name: 'Microdose Cafe', url: 'https://microdosecafe.ca/' },
+]
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -103,39 +119,16 @@ const schema = {
         'Community health',
       ],
       sameAs: socialProfiles,
-      founderOf: [
-        {
-          '@type': 'Organization',
-          name: 'Pothead Books',
-          url: 'https://potheadbooks.com/',
-        },
-        {
-          '@type': 'Organization',
-          name: 'The Medicinal Cannabis Dispensary',
-          url: 'https://cannabisdispensary.ca/',
-        },
-        {
-          '@type': 'Organization',
-          name: 'Get Your Drugs Tested',
-          url: 'https://getyourdrugstested.com/',
-        },
-        {
-          '@type': 'Organization',
-          name: 'Coca Leaf Cafe',
-          url: 'https://cocaleafcafe.com/',
-        },
-        {
-          '@type': 'Organization',
-          name: 'The Medicinal Mushroom Dispensary',
-          url: 'https://mushroomdispensary.com/',
-        },
-        {
-          '@type': 'Organization',
-          name: 'Microdose Cafe',
-          url: 'https://microdosecafe.ca/',
-        },
-      ],
     },
+    // schema.org has no `founderOf` on Person — the link runs the other
+    // way: each Organization names its `founder`, pointing back at Dana
+    ...ventures.map(({ name, url }) => ({
+      '@type': 'Organization',
+      '@id': `${url}#organization`,
+      name,
+      url,
+      founder: { '@id': `${siteUrl}/#person` },
+    })),
   ],
 }
 ---
