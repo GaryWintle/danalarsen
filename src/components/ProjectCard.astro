@@ -46,23 +46,19 @@ const { src, title, text, url, href } = Astro.props
     overflow: hidden;
     background-color: var(--bg-surface);
     border-radius: var(--br-02);
-    box-shadow: var(--shadow-mid);
+    box-shadow: var(--shadow-deep);
     border: var(--border-default);
     transition:
-      transform 180ms ease-out,
-      box-shadow 380ms ease-out;
+      transform 280ms ease-out,
+      box-shadow 480ms ease-out;
     position: relative;
   }
 
-  /* These buttons stretch to card width, so slimmer side padding just
-     gives long domain names more room before they'd truncate */
-  /* Text size and weight live here, not on a bare `a`: that ties with
-     Button's own `a` rule, and the production build orders the CSS
-     differently from dev, so Button won and the text came out big */
   .card :global(.card-button) {
     padding-inline: var(--sp-04);
     font-size: var(--font-02);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: -0.3px;
   }
 
   .card :global(.card-button)::after {
@@ -74,8 +70,8 @@ const { src, title, text, url, href } = Astro.props
 
   .card:hover,
   .card:focus-within {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-deep);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-deep-hover);
     cursor: pointer;
   }
 
